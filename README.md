@@ -28,7 +28,8 @@ your CAD/CAM software before cutting.
 
 ## Set up
 
-1. In a terminal, install the software:
+1. Install [Node.js](https://nodejs.org/en/download) 18 or later. Then, in a terminal, install the
+   software:
 
        npm install -g embedlabs-nest
 
@@ -57,7 +58,7 @@ If you connected Claude earlier with `embedlabs-nest setup claude`, run
 
 The trial lasts 7 days from the first activation on a PC and needs no card. After it, you can choose
 a monthly, quarterly or yearly subscription, which renews automatically until you cancel, or a
-one-time purchase. Payment is handled by Creem. Current prices are on the
+one-time purchase, which includes one year of updates. Payment is handled by Creem. Current prices are on the
 [product page](https://www.embedlabs.cn/nesting/). A license is tied to one PC and one Windows
 account. The plugin files are covered by the LICENSE file in this folder.
 
@@ -80,9 +81,16 @@ account. The plugin files are covered by the LICENSE file in this folder.
 
 - **The nesting tools do not appear:** check that `embedlabs-nest --version` works in a new terminal,
   then restart Claude. In Claude Code, `/mcp` shows the server's state.
-- **"Not licensed":** run `embedlabs-nest web` and activate, then ask Claude to check again.
+- **"Not licensed", or the license has expired:** run `embedlabs-nest web` and activate, then ask Claude to check again.
 - **Anything else:** run `embedlabs-nest doctor` and send its output, without any codes, to
   kkwell007@gmail.com. Report security problems to the same address.
+
+## Update or remove
+
+- **Update the software:** `npm install -g embedlabs-nest@latest`, then restart Claude.
+- **Remove the plugin:** remove it in Claude, or run `/plugin uninstall embedlabs-nest` in Claude Code.
+- **Remove the software:** `npm uninstall -g embedlabs-nest`. This does not cancel a subscription. Cancel
+  it in the [Creem customer portal](https://www.creem.io/portal/login).
 
 ## 中文说明
 
@@ -100,8 +108,8 @@ account. The plugin files are covered by the LICENSE file in this folder.
 - “120 个 400×300 的矩形和 80 个直径 150 的圆，用 3000×1500 的板，间距 4 mm，需要几张？”
 - “这个工单算五分钟，然后导出带订单号的 PDF 报告。”
 
-试用自首次激活起 7 天，无需绑卡。之后可选月付、季付、年付（自动续费，可随时取消）或一次性买断，由
-Creem 收款，现价见[产品页](https://www.embedlabs.cn/nesting/)。授权绑定一台电脑和一个 Windows 账户。
+试用自首次激活起 7 天，无需绑卡。之后可选月付、季付、年付（自动续费，可随时取消）或一次性买断
+（含一年更新），由 Creem 收款，现价见[产品页](https://www.embedlabs.cn/nesting/)。授权绑定一台电脑和一个 Windows 账户。
 
 图纸留在本机，不会由本软件上传。领取试用、购买和恢复授权时会连接 www.embedlabs.cn 的授权服务，
 试用需填写邮箱和公司或工作室名称，详见 [PRIVACY.md](PRIVACY.md)。导出的 DXF 是排样图形，不是加工
