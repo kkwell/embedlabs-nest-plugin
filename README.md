@@ -3,8 +3,8 @@
 Ask Claude to nest flat parts onto stock sheets (排料/套料) and get the layouts back as DXF, SVG, PDF
 or JSON. The nesting runs on your own computer with the EmbedLabs-Nest engine.
 
-**Before you install:** this plugin works on **Windows x64 only**. EmbedLabs-Nest is **commercial
-software**: there is a free 7-day trial, and after it you need a paid license.
+**Before you install:** EmbedLabs-Nest is **commercial software**: there is a free 7-day trial, and
+after it you need a paid license. It runs on **Windows x64, Linux x64 and macOS**.
 
 [中文说明](#中文说明)
 
@@ -20,7 +20,8 @@ your CAD/CAM software before cutting.
 
 ## Requirements
 
-- Windows x64
+- Windows x64, Linux x64 (glibc 2.28 or later, for example Ubuntu 20.04) or macOS 11 or later (Apple
+  silicon or Intel). A license cannot be activated inside WSL or a container
 - Node.js 18 or later
 - The `embedlabs-nest` npm package, installed by you
 - Claude Code, or a Cowork session that runs on that computer. The nesting tools do not run in chat
@@ -32,6 +33,9 @@ your CAD/CAM software before cutting.
    software:
 
        npm install -g embedlabs-nest
+
+   If npm reports `EACCES` on Linux or macOS, use `sudo npm install -g embedlabs-nest`, and run the
+   `embedlabs-nest` commands without `sudo`.
 
 2. Start the free trial, buy a license or restore a purchase:
 
@@ -56,19 +60,19 @@ If you connected Claude earlier with `embedlabs-nest setup claude`, run
 
 ## License and price
 
-The trial lasts 7 days from the first activation on a PC and needs no card. After it, you can choose
+The trial lasts 7 days from the first activation on a computer and needs no card. After it, you can choose
 a monthly, quarterly or yearly subscription, which renews automatically until you cancel, or a
 one-time purchase, which includes one year of updates. Payment is handled by Creem. Current prices are on the
-[product page](https://www.embedlabs.cn/nesting/). A license is tied to one PC and one Windows
+[product page](https://www.embedlabs.cn/nesting/). A license is tied to one computer and one user
 account. The plugin files are covered by the LICENSE file in this folder.
 
 ## What the plugin runs, sends and stores
 
 - **Runs:** `scripts/launch.js`, which finds the `embedlabs-nest` package that you installed and
-  starts its MCP server. That server starts the nesting engine, a compiled Windows program that comes
-  with the package. The plugin itself downloads nothing and does not install or update the package.
+  starts its MCP server. That server starts the nesting engine, a compiled program that comes with
+  the package. The plugin itself downloads nothing and does not install or update the package.
 - **Reads and writes:** the orders and DXF files that you name, and the result files. Each job also
-  uses a working folder in your Windows temporary folder.
+  uses a working folder in your system's temporary folder.
 - **Sends:** your drawings stay on your computer and are not uploaded by EmbedLabs-Nest. Starting a
   trial, buying or restoring a license in `embedlabs-nest web` contacts the EmbedLabs licensing
   service at www.embedlabs.cn. After activation, nesting works offline during the licensed period.
@@ -96,7 +100,8 @@ account. The plugin files are covered by the LICENSE file in this folder.
 
 让 Claude 调用您电脑上的 EmbedLabs-Nest，把平面零件排到板材上，并导出 DXF、SVG、PDF 或 JSON。
 
-**安装前请留意：** 仅支持 **Windows x64**。本软件为**商业软件**，可免费试用 7 天，之后需要购买授权。
+**安装前请留意：** 本软件为**商业软件**，可免费试用 7 天，之后需要购买授权。支持 **Windows x64、Linux x64 和
+macOS**（11 及以上，Apple 芯片或 Intel），不能在 WSL 或容器中激活。
 
 1. 安装 Node.js 18 或更高版本，在终端运行 `npm install -g embedlabs-nest`。
 2. 运行 `embedlabs-nest web`，领取试用、购买或恢复授权。
@@ -109,7 +114,7 @@ account. The plugin files are covered by the LICENSE file in this folder.
 - “这个工单算五分钟，然后导出带订单号的 PDF 报告。”
 
 试用自首次激活起 7 天，无需绑卡。之后可选月付、季付、年付（自动续费，可随时取消）或一次性买断
-（含一年更新），由 Creem 收款，现价见[产品页](https://www.embedlabs.cn/nesting/)。授权绑定一台电脑和一个 Windows 账户。
+（含一年更新），由 Creem 收款，现价见[产品页](https://www.embedlabs.cn/nesting/)。授权绑定一台电脑和一个系统账户。
 
 图纸留在本机，不会由本软件上传。领取试用、购买和恢复授权时会连接 www.embedlabs.cn 的授权服务，
 试用需填写邮箱和公司或工作室名称，详见 [PRIVACY.md](PRIVACY.md)。导出的 DXF 是排样图形，不是加工

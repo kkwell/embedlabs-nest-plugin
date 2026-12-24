@@ -1,17 +1,17 @@
 ---
 name: embedlabs-nest
-description: Nest (排料/套料/排版) 2D parts from DXF files, polygons, rectangles or circles onto stock sheets with the EmbedLabs-Nest engine installed on this Windows computer, and export the layouts as DXF, SVG, PDF, JSON or HTML. Use when the user asks to nest or lay out flat parts on sheets or plates, count the sheets an order needs, or check or activate their EmbedLabs-Nest license.
+description: Nest (排料/套料/排版) 2D parts from DXF files, polygons, rectangles or circles onto stock sheets with the EmbedLabs-Nest engine installed on this computer, and export the layouts as DXF, SVG, PDF, JSON or HTML. Use when the user asks to nest or lay out flat parts on sheets or plates, count the sheets an order needs, or check or activate their EmbedLabs-Nest license.
 ---
 
 # EmbedLabs-Nest
 
-EmbedLabs-Nest is commercial nesting software that runs on the user's own Windows x64 computer.
-This plugin connects Claude to it through the `embedlabs-nest` MCP server.
+EmbedLabs-Nest is commercial nesting software that runs on the user's own computer (Windows x64,
+Linux x64 or macOS). This plugin connects Claude to it through the `embedlabs-nest` MCP server.
 
 ## If the nest_ tools are missing
 
-The tools need all of these: Windows x64, Node.js 18 or later, the `embedlabs-nest` npm package
-installed globally, and Claude Code or a Cowork session that runs on that computer. They are not
+The tools need all of these: Windows x64, Linux x64 or macOS; Node.js 18 or later; the
+`embedlabs-nest` npm package installed globally; and Claude Code or a Cowork session that runs on that computer. They are not
 available in chat on the web or on a phone.
 
 Tell the user which of these is missing. The README of this plugin has the install steps, which the

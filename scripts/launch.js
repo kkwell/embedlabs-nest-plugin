@@ -13,25 +13,40 @@ function fail(message) {
   process.exit(1);
 }
 
-// npm on Windows puts global commands in one folder and the packages in node_modules beside them.
-// That folder is on PATH, or is %APPDATA%\npm, or is the folder that holds node.exe.
-function globalFolders() {
+// The systems that the embedlabs-nest package has an engine for.
+const SUPPORTED = ['win32-x64', 'linux-x64', 'darwin-x64', 'darwin-arm64'];
+
+// The folders that npm puts global commands in: those on PATH, npm's usual ones, and the one that
+// holds node. An app started from the desktop can have a short PATH, so the usual ones are listed.
+function commandFolders() {
   const folders = (process.env.PATH || '').split(path.delimiter).filter((dir) => path.isAbsolute(dir));
-  if (process.env.APPDATA) folders.push(path.join(process.env.APPDATA, 'npm'));
+  if (process.platform === 'win32') {
+    if (process.env.APPDATA) folders.push(path.join(process.env.APPDATA, 'npm'));
+  } else {
+    folders.push('/usr/local/bin', '/opt/homebrew/bin');
+  }
   folders.push(path.dirname(process.execPath));
   return folders;
 }
 
+// On Windows the packages are in node_modules beside the commands. Elsewhere the commands are in
+// <prefix>/bin and the packages in <prefix>/lib/node_modules.
+function packageFolder(commands) {
+  return process.platform === 'win32'
+    ? path.join(commands, 'node_modules')
+    : path.join(path.dirname(commands), 'lib', 'node_modules');
+}
+
 function findPackage() {
-  for (const folder of globalFolders()) {
-    const entry = path.join(folder, 'node_modules', PACKAGE_ENTRY);
+  for (const folder of commandFolders()) {
+    const entry = path.join(packageFolder(folder), PACKAGE_ENTRY);
     if (fs.existsSync(entry)) return entry;
   }
   return null;
 }
 
-if (process.platform !== 'win32' || process.arch !== 'x64') {
-  fail(`the nesting engine runs on Windows x64 only (this computer is ${process.platform}-${process.arch}).`);
+if (!SUPPORTED.includes(`${process.platform}-${process.arch}`)) {
+  fail(`the nesting engine runs on Windows x64, Linux x64 and macOS (this computer is ${process.platform}-${process.arch}).`);
 }
 
 const entry = findPackage();

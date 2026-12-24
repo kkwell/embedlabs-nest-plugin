@@ -1,12 +1,12 @@
 {
   "name": "embedlabs",
   "owner": { "name": "EmbedLabs" },
-  "description": "EmbedLabs plugins for Claude: local DXF sheet nesting (排料/套料) on Windows",
+  "description": "EmbedLabs plugins for Claude: local DXF sheet nesting (排料/套料)",
   "plugins": [
     {
       "name": "embedlabs-nest",
       "source": "./",
-      "description": "Nest DXF parts onto stock sheets on your own Windows x64 PC. 7-day free trial, then a paid license.",
+      "description": "Nest DXF parts onto stock sheets on your own Windows, macOS or Linux computer. 7-day free trial, then a paid license.",
       "category": "productivity"
     }
   ]

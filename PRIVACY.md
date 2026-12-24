@@ -2,7 +2,7 @@
 
 Last updated: December 24, 2026
 
-This policy covers the EmbedLabs-Nest software for Windows and the plugin that connects it to Claude.
+This policy covers the EmbedLabs-Nest software and the plugin that connects it to Claude.
 Both are provided by EmbedLabs ([embedlabs.cn](https://www.embedlabs.cn/)).
 [中文](#隐私政策)
 
@@ -16,11 +16,11 @@ upload them. The plugin itself collects nothing and sends nothing to EmbedLabs.
 | When | What is sent | Why |
 | --- | --- | --- |
 | You start a trial | Email, company or studio name, your consent, and a machine code | Register and verify the trial, and provide support |
-| You buy a license online | The plan and a machine code | Create the checkout and issue a license for this PC |
+| You buy a license online | The plan and a machine code | Create the checkout and issue a license for this computer |
 | You restore or refresh a license online | Your Creem license key and a machine code | Confirm the payment and issue the license |
 | You write to support | What you put in your message | Answer you |
 
-The machine code identifies one PC and Windows account for licensing. It holds a public key created
+The machine code identifies one computer and user account for licensing. It holds a public key created
 for that account and hashed hardware identifiers. It does not hold your name, your files or a list of
 your software.
 
@@ -60,7 +60,7 @@ If this policy changes, the new version is published here with a new date.
 - 恢复或刷新授权：Creem 许可证密钥和机器码，用于核对付款并签发授权。
 - 联系支持：您在邮件中写的内容。
 
-机器码用于在授权时识别一台电脑和一个 Windows 账户，内容是为该账户生成的公钥和经过哈希处理的硬件标识，
+机器码用于在授权时识别一台电脑和一个系统账户，内容是为该账户生成的公钥和经过哈希处理的硬件标识，
 不含您的姓名、文件或已装软件清单。
 
 **保存：** 试用邮箱和单位名称加密保存，不自动到期，保存到负责人手动删除为止，您可以随时要求删除。如果您领取试用时看到的说明写明
