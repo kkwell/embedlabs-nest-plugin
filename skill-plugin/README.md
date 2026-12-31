@@ -11,14 +11,9 @@ after it you need a paid license. It runs on **Windows x64, Linux x64 and macOS*
 
 ## Set up
 
-1. Install [Node.js](https://nodejs.org/en/download) 18 or later, and then the EmbedLabs-Nest software:
-
-       npm install -g embedlabs-nest
-
-2. Start the free trial, buy a license or restore a purchase:
-
-       embedlabs-nest web
-
+1. Install the EmbedLabs-Nest software yourself, as described on its
+   [npm page](https://www.npmjs.com/package/embedlabs-nest). It needs Node.js 18 or later.
+2. Run `embedlabs-nest web` in a terminal to start the free trial, buy a license or restore a purchase.
 3. Install this plugin in Claude Code, or in a Cowork session that runs on that computer. Nesting does
    not run in chat on the web or on a phone.
 4. Ask Claude: "Check my EmbedLabs-Nest license."
@@ -61,7 +56,7 @@ that connects Claude to the software's local MCP server. Install one of the two,
 **安装前请留意：** 本软件为**商业软件**，可免费试用 7 天，之后需要购买授权，现价见
 [产品页](https://embedboard.com/)。支持 Windows x64、Linux x64 和 macOS。
 
-1. 安装 Node.js 18 或更高版本，在终端运行 `npm install -g embedlabs-nest`。
+1. 按照 [npm 页面](https://www.npmjs.com/package/embedlabs-nest)的说明，自行安装 EmbedLabs-Nest 软件，需要 Node.js 18 或更高版本。
 2. 运行 `embedlabs-nest web`，领取试用、购买或恢复授权。
 3. 安装本插件，然后对 Claude 说“查看 EmbedLabs-Nest 授权状态”。
 

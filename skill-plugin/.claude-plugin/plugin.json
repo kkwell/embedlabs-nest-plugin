@@ -9,6 +9,6 @@
   "homepage": "https://embedboard.com/",
   "repository": "https://github.com/kkwell/embedlabs-nest-plugin",
   "license": "LicenseRef-EmbedLabs-Proprietary",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["nesting", "排料", "套料", "dxf", "cnc", "laser", "sheet-metal", "cutting", "nesting-software", "laser-cutting"]
 }
