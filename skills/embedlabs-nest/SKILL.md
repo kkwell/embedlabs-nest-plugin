@@ -8,7 +8,9 @@ description: Nest (排料/套料/排版) 2D parts from DXF files, polygons, rect
 EmbedLabs-Nest is commercial nesting software that runs on the user's own computer (Windows x64,
 Linux x64 or macOS). This plugin connects Claude to it through the `embedlabs-nest` MCP server.
 
-## If the nest_ tools are missing
+## If the nest_ tools are missing, or there is only nest_setup
+
+`nest_setup` appears when the software is not ready on this computer. Call it to see what is missing.
 
 The tools need all of these: Windows x64, Linux x64 or macOS; Node.js 18 or later; the
 `embedlabs-nest` npm package installed globally; and Claude Code or a Cowork session that runs on that computer. They are not

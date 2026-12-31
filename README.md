@@ -1,7 +1,10 @@
 # EmbedLabs-Nest for Claude
 
-Ask Claude to nest flat parts onto stock sheets (排料/套料) and get the layouts back as DXF, SVG, PDF
-or JSON. The nesting runs on your own computer with the EmbedLabs-Nest engine.
+DXF nesting software with an MCP server, for sheet metal, laser cutting and CNC. Ask Claude to nest flat
+parts onto stock sheets (排料/套料) and get the layouts back as DXF, SVG, PDF or JSON. The nesting runs on
+your own computer with the EmbedLabs-Nest engine (FX1 套料软件).
+
+[Product page](https://www.embedlabs.cn/nesting/) · [npm package](https://www.npmjs.com/package/embedlabs-nest)
 
 **Before you install:** EmbedLabs-Nest is **commercial software**: there is a free 7-day trial, and
 after it you need a paid license. It runs on **Windows x64, Linux x64 and macOS**.
@@ -50,6 +53,19 @@ your CAD/CAM software before cutting.
 If you connected Claude earlier with `embedlabs-nest setup claude`, run
 `embedlabs-nest setup claude --remove` first, so that the tools are not loaded twice.
 
+## Use it with other MCP clients
+
+The npm package contains the MCP server, so other clients that start local MCP servers can use it too.
+Install the package as described above, then add this server to the client:
+
+    {
+      "mcpServers": {
+        "embedlabs-nest": { "command": "embedlabs-nest", "args": ["mcp"] }
+      }
+    }
+
+Or let the package connect it: `embedlabs-nest setup codex`, `cursor`, `vscode` or `claude-desktop`.
+
 ## Try these
 
 - "Nest the DXF parts in D:\jobs\brackets on 2500 x 1250 mm sheets, 10 of each, 5 mm spacing, and
@@ -70,7 +86,8 @@ account. The plugin files are covered by the LICENSE file in this folder.
 
 - **Runs:** `scripts/launch.js`, which finds the `embedlabs-nest` package that you installed and
   starts its MCP server. That server starts the nesting engine, a compiled program that comes with
-  the package. The plugin itself downloads nothing and does not install or update the package.
+  the package. If the package is missing, the script only tells Claude so. The plugin itself downloads
+  nothing and does not install or update the package.
 - **Reads and writes:** the orders and DXF files that you name, and the result files. Each job also
   uses a working folder in your system's temporary folder.
 - **Sends:** your drawings stay on your computer and are not uploaded by EmbedLabs-Nest. Starting a
@@ -83,8 +100,8 @@ account. The plugin files are covered by the LICENSE file in this folder.
 
 ## Problems and support
 
-- **The nesting tools do not appear:** check that `embedlabs-nest --version` works in a new terminal,
-  then restart Claude. In Claude Code, `/mcp` shows the server's state.
+- **The nesting tools do not appear, or only `nest_setup` does:** check that `embedlabs-nest --version`
+  works in a new terminal, then restart Claude. In Claude Code, `/mcp` shows the server's state.
 - **"Not licensed", or the license has expired:** run `embedlabs-nest web` and activate, then ask Claude to check again.
 - **Anything else:** run `embedlabs-nest doctor` and send its output, without any codes, to
   kkwell007@gmail.com. Report security problems to the same address.

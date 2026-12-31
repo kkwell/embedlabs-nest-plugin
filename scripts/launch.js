@@ -1,17 +1,14 @@
 'use strict';
 // Starts the MCP server of the embedlabs-nest npm package that the user has already installed
 // with `npm install -g embedlabs-nest`. This file downloads nothing, runs no shell and opens no
-// network connection. It only looks for the package in npm's global folders and loads it.
+// network connection. It only looks for the package in npm's global folders and loads it. Without the
+// package it serves one tool, nest_setup, that says what is missing.
 const fs = require('fs');
 const path = require('path');
 
 const PACKAGE_ENTRY = path.join('embedlabs-nest', 'bin', 'embedlabs-nest.js');
 
-function fail(message) {
-  // stdout is reserved for MCP messages, so problems are reported on stderr.
-  process.stderr.write(`embedlabs-nest plugin: ${message}\n`);
-  process.exit(1);
-}
+const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
 // The systems that the embedlabs-nest package has an engine for.
 const SUPPORTED = ['win32-x64', 'linux-x64', 'darwin-x64', 'darwin-arm64'];
@@ -45,15 +42,67 @@ function findPackage() {
   return null;
 }
 
-if (!SUPPORTED.includes(`${process.platform}-${process.arch}`)) {
-  fail(`the nesting engine runs on Windows x64, Linux x64 and macOS (this computer is ${process.platform}-${process.arch}).`);
+// What stops nesting on this computer, or null when the package is there.
+function problem() {
+  if (!SUPPORTED.includes(`${process.platform}-${process.arch}`)) {
+    return `The nesting engine runs on Windows x64, Linux x64 and macOS. This computer is ${process.platform}-${process.arch}.`;
+  }
+  if (!findPackage()) {
+    return 'The embedlabs-nest software is not installed on this computer. The user can install it by running ' +
+      '"npm install -g embedlabs-nest" in a terminal, and then restart Claude.';
+  }
+  return null;
 }
 
-const entry = findPackage();
-if (!entry) {
-  fail('the embedlabs-nest package is not installed. Run "npm install -g embedlabs-nest" in a terminal, then restart Claude.');
+// Claude Code remembers a server that failed to start for about 15 minutes and does not try it again
+// in that time, even after a restart. So this server starts without the package, and the restart after
+// the installation finds it at once.
+function serveSetup(missing) {
+  const rule = 'Nesting has not run. Do not estimate a nesting result in place of the engine.';
+  const tool = {
+    name: 'nest_setup',
+    title: 'Check the EmbedLabs-Nest installation',
+    description: `EmbedLabs-Nest cannot nest on this computer yet. Returns what is missing and how the user can fix it. ${rule}`,
+    inputSchema: { type: 'object', properties: {} },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  };
+  const answer = (method, params) => {
+    if (method === 'initialize') {
+      return {
+        protocolVersion: PROTOCOLS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOLS[0],
+        capabilities: { tools: {} },
+        serverInfo: { name: 'embedlabs-nest', version: 'not-installed' },
+        instructions: `${missing} ${rule}`,
+      };
+    }
+    if (method === 'ping') return {};
+    if (method === 'tools/list') return { tools: [tool] };
+    if (method === 'tools/call' && params.name === tool.name) {
+      const text = problem() || 'The embedlabs-nest software is installed now. Restart Claude to load the nesting tools.';
+      return { content: [{ type: 'text', text: `${text} ${rule}` }] };
+    }
+    return null;
+  };
+  const send = (message) => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`);
+  process.stderr.write(`embedlabs-nest plugin: ${missing}\n`);
+  // Claude has gone when its end of the pipe closes.
+  process.stdout.on('error', () => process.exit(0));
+  require('readline').createInterface({ input: process.stdin }).on('line', (line) => {
+    if (!line.trim()) return;
+    let message;
+    try { message = JSON.parse(line); } catch { return send({ id: null, error: { code: -32700, message: 'parse error' } }); }
+    const { id, method, params } = message || {};
+    if (id === undefined || id === null) return;
+    const result = answer(method, params || {});
+    send(result ? { id, result } : { id, error: { code: -32601, message: `method not found: ${method}` } });
+  });
 }
 
-// Same process, so stdin and stdout stay connected to Claude.
-process.argv = [process.execPath, entry, 'mcp'];
-require(entry);
+const missing = problem();
+if (missing) serveSetup(missing);
+else {
+  // Same process, so stdin and stdout stay connected to Claude.
+  const entry = findPackage();
+  process.argv = [process.execPath, entry, 'mcp'];
+  require(entry);
+}
