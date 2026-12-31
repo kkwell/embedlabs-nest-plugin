@@ -4,7 +4,7 @@ DXF nesting software with an MCP server, for sheet metal, laser cutting and CNC.
 parts onto stock sheets (排料/套料) and get the layouts back as DXF, SVG, PDF or JSON. The nesting runs on
 your own computer with the EmbedLabs-Nest engine (FX1 套料软件).
 
-[Product page](https://www.embedlabs.cn/nesting/) · [npm package](https://www.npmjs.com/package/embedlabs-nest)
+[Product page](https://embedboard.com/) · [npm package](https://www.npmjs.com/package/embedlabs-nest)
 
 **Before you install:** EmbedLabs-Nest is **commercial software**: there is a free 7-day trial, and
 after it you need a paid license. It runs on **Windows x64, Linux x64 and macOS**.
@@ -79,7 +79,7 @@ Or let the package connect it: `embedlabs-nest setup codex`, `cursor`, `vscode` 
 The trial lasts 7 days from the first activation on a computer and needs no card. After it, you can choose
 a monthly, quarterly or yearly subscription, which renews automatically until you cancel, or a
 one-time purchase, which includes one year of updates. Payment is handled by Creem. Current prices are on the
-[product page](https://www.embedlabs.cn/nesting/). A license is tied to one computer and one user
+[product page](https://embedboard.com/). A license is tied to one computer and one user
 account. The plugin files are covered by the LICENSE file in this folder.
 
 ## What the plugin runs, sends and stores
@@ -131,7 +131,7 @@ macOS**（11 及以上，Apple 芯片或 Intel），不能在 WSL 或容器中�
 - “这个工单算五分钟，然后导出带订单号的 PDF 报告。”
 
 试用自首次激活起 7 天，无需绑卡。之后可选月付、季付、年付（自动续费，可随时取消）或一次性买断
-（含一年更新），由 Creem 收款，现价见[产品页](https://www.embedlabs.cn/nesting/)。授权绑定一台电脑和一个系统账户。
+（含一年更新），由 Creem 收款，现价见[产品页](https://embedboard.com/)。授权绑定一台电脑和一个系统账户。
 
 图纸留在本机，不会由本软件上传。领取试用、购买和恢复授权时会连接 www.embedlabs.cn 的授权服务，
 试用需填写邮箱和公司或工作室名称，详见 [PRIVACY.md](PRIVACY.md)。导出的 DXF 是排样图形，不是加工

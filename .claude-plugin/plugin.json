@@ -1,12 +1,12 @@
 {
   "name": "embedlabs-nest",
   "displayName": "EmbedLabs-Nest",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Nest DXF parts onto stock sheets (排料/套料) with the EmbedLabs-Nest engine on your own Windows, macOS or Linux computer, and export DXF, SVG, PDF or JSON. Needs the embedlabs-nest npm package. 7-day free trial, then a paid license.",
   "author": {
     "name": "EmbedLabs"
   },
-  "homepage": "https://www.embedlabs.cn/nesting/",
+  "homepage": "https://embedboard.com/",
   "repository": "https://github.com/kkwell/embedlabs-nest-plugin",
   "license": "LicenseRef-EmbedLabs-Proprietary",
   "icon": "./assets/icon.png",

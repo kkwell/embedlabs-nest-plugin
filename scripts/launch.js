@@ -1,6 +1,6 @@
 'use strict';
-// Starts the MCP server of the embedlabs-nest npm package that the user has already installed
-// with `npm install -g embedlabs-nest`. This file downloads nothing, runs no shell and opens no
+// Starts the MCP server of the embedlabs-nest package that the user has already installed, as the
+// README describes. This file downloads nothing, installs nothing, runs no shell and opens no
 // network connection. It only looks for the package in npm's global folders and loads it. Without the
 // package it serves one tool, nest_setup, that says what is missing.
 const fs = require('fs');
@@ -48,8 +48,8 @@ function problem() {
     return `The nesting engine runs on Windows x64, Linux x64 and macOS. This computer is ${process.platform}-${process.arch}.`;
   }
   if (!findPackage()) {
-    return 'The embedlabs-nest software is not installed on this computer. The user can install it by running ' +
-      '"npm install -g embedlabs-nest" in a terminal, and then restart Claude.';
+    return 'The embedlabs-nest software is not installed on this computer. The user can install it with the ' +
+      'steps under "Set up" in the README of this plugin, https://github.com/kkwell/embedlabs-nest-plugin, and then restart Claude.';
   }
   return null;
 }
